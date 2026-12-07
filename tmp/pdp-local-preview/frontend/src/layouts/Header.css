@@ -1,0 +1,36 @@
+header {
+  max-width: 100%;
+  height: var(--gnb-header-height);
+  z-index: 100;
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  background: var(--header-bg);
+  border-block-end: 1px solid var(--header-border-color);
+  transition: all 0.1s ease;
+  padding-inline-start: 16.875rem;
+}
+
+header.minify {
+  padding-inline-start: 5rem;
+}
+
+header > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding-inline-start: 1.25rem;
+  padding-inline-end: 1.25rem;
+}
+
+@media (max-width: 575px) {
+  :root {
+    --gnb-header-height: 7rem;
+  }
+}
+@media (min-width: 576px) {
+  :root {
+    --gnb-header-height: 4.688rem;
+  }
+}

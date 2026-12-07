@@ -1,103 +1,43 @@
-# 프로젝트 캡처와 설명의 근거
+# 프로젝트 정보와 공개 화면 출처
 
-확인일: 2026-09-09.
+## 경력 데이터
 
-로컬 프로젝트 캡처는 제공된 원본 컴포넌트와 CSS를 그대로 실행한 결과입니다. 임의로 디자인한 샘플 페이지와 이미지는 삭제했습니다. 원본 폴더는 변경하지 않았습니다.
+2026년 12월 2일 경력기술서를 바탕으로 작성했으며, 12월 7일 온브릭스 제출용 자료에서 갱신한 경력 기간, 기여율과 성과를 반영했습니다. 개발 인원은 개발 직군 기준이며, 기여율은 화면에 표시한 담당 영역 기준입니다.
 
-## 원본 UI 보존 검증
+- 장플레이스랩은 문서의 묶음 항목을 AJ park, 옥반식품, 자사 홈페이지로 분리했습니다. 각 항목에는 공통으로 확인된 재직 기간을 표시했습니다.
+- 차세대 허닭몰의 pnpm workspace와 Turborepo 구성은 고객·운영자·판매자 앱과 공통 패키지가 포함된 원본 저장소에서 확인했습니다. 서비스별 독립 저장소와 GitHub Packages 배포 방식은 보이저 플랫폼 어드민 사례에 기재했습니다.
+- WMS PDA는 프론트엔드 2명, 본인의 프론트엔드 기여율 약 60%로 표시했습니다. ALIGO의 카카오 메시지 화면은 신규 개발로, ALIGO V2는 React·TypeScript와 출시 전 종료로 표시했습니다.
+- Tempo는 2026년 9월 12일 웹 공개, 9월 15일 Google Play 출시, 9월 21일 App Store 출시로 구분했습니다. [Tempo 공식 소개](https://tempo.timo.work/ko), [Google Play](https://play.google.com/store/apps/details?id=work.timo.tempo), [App Store](https://apps.apple.com/kr/app/tempo/id6806928346)에서 공개 상태를 확인했습니다.
+- 보이저 재직 기간은 2025년 8월부터 2026년 4월까지이며, 러브라이브 BI 개발 기간은 2026년 3월까지입니다. 월간 매출 리포트 작성은 기존 약 4시간 작업과 도입 후 버튼 한 번으로 내려받는 방식을 비교했습니다. PDP는 같은 기간과 업무 데이터에서 비교한 5배 이상 렌더링 개선을 표시했습니다.
 
-원본과 `.capture` 안의 실행 사본에 있는 `.tsx` 및 `.css` 파일의 바이트를 비교했습니다.
+## 보이저 홈페이지 성능
 
-| 프로젝트                         | 비교한 UI 파일 | 변경된 UI 파일 |
-| -------------------------------- | -------------: | -------------: |
-| 보이저 플랫폼 어드민 (이전 캡처) |             70 |              0 |
-| 보이저 플랫폼 사이트             |             94 |              0 |
-| 허닭몰 FO                        |            363 |              0 |
-| 보이저 게임 BI                   |             50 |              0 |
-| 허닭몰                           |          1,390 |              0 |
+| 지표            | 개선 전 | 개선 후 |
+| --------------- | ------- | ------- |
+| Lighthouse 성능 | 45점    | 98점    |
+| FCP             | 1.5초   | 0.5초   |
+| LCP             | 3.4초   | 1.1초   |
+| CLS             | 0.013   | 0       |
 
-`.capture/`는 버전 관리와 포트폴리오 빌드에서 제외합니다. 원본 환경 변수와 비밀 정보는 복사하지 않았습니다.
+비교 범위는 홈페이지 메인 화면의 데스크톱 Lighthouse입니다. 경력기술서에 기재된 비교 조건은 Chrome DevTools의 동일 데스크톱 설정과 네트워크 제한 없음입니다. 수치는 이후 사용자가 정정한 값을 사용했습니다. 당시 측정 원본 리포트, 브라우저 및 Lighthouse 버전, CPU 제한, 캐시 상태와 반복 횟수는 별도로 확보되지 않았습니다.
 
-## 허닭몰
+- [개선 전 홈페이지 아카이브](https://web.archive.org/web/20251011225825/https://www.voyagergames.gg/ko/)
+- [개선 후 홈페이지 아카이브](https://web.archive.org/web/20260223175931/https://www.voyagergames.gg/ko/)
 
-- 원본: `C:/repo/heodakmall`
-- 캡처: `public/projects/heodak-original.png`
-- 원본 경로: `/display-manager/template`, 템플릿을 선택한 편집 상태.
-- 원본 Next.js 14, UI 패키지, Tailwind 설정, 기존 MSW와 로그인 테스트 데이터를 사용했습니다. UI 파일은 수정하지 않았습니다.
-- 실행용 환경 변수만 로컬 사본에 설정했습니다.
-- FO 캡처: `public/projects/heodak-fo-original.png`, 원본 `apps/client`의 `/` 홈 화면. 기존 MSW 테스트 데이터와 상품 이미지를 사용했습니다.
-- 상세 팝업에서 FO 고객용 쇼핑몰과 BO 전시 템플릿 관리 화면을 함께 표시합니다.
-- 설명 근거: `apps/master/src/types/display/template.ts`, `types/display/index.ts`, `app/display-manager/template/components/detail/index.tsx` 및 모노레포 설정.
+## 화면 자료
 
-## 보이저 플랫폼 사이트
+공개 페이지 또는 원본 UI를 테스트 응답으로 렌더링한 화면을 사용했습니다. 공개용 사본은 정적 WebP로 변환했습니다. Tempo의 이름과 하단 내역은 이미지 픽셀에서 제거했고, 허닭몰 운영자 화면은 편집 영역만 잘라냈습니다.
 
-- 원본: `C:/Users/김찬태/Downloads/code/project/voyagerkr/platform-frontend-main`
-- 캡처: `public/projects/platform-site-original.png`
-- 원본 경로: `/ko/eterna-ai`. 원본의 해당 게임 소개 문구는 일본어로 표시됩니다.
-- 외부 CDN의 배경 영상과 다운로드 버튼 이미지가 로드되지 않는 상태를 그대로 캡처했으며 팝업에도 명시했습니다.
-- UI와 CSS는 변경하지 않았고, 실행 사본의 Next.js 개발 표시만 비활성화했습니다.
-- 설명 근거: `src/app/[lang]/(public)/eterna-ai`, `member`, `customer`, `src/dictionaries`, `src/proxy.ts`.
+| 프로젝트         | 배포 파일                                             | 출처                                                                                                                                                                         |
+| ---------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tempo            | `tempo-dashboard.webp`                                | 공식 소개 페이지의 공개 대시보드                                                                                                                                             |
+| 허닭몰           | `heodak-shop.webp`, `heodak-builder.webp`             | 원본 고객 웹과 관리자 전시 템플릿 화면, 기존 MSW 테스트 응답                                                                                                                 |
+| 보이저 홈페이지  | `voyager-website.webp`                                | 2026년 2월 23일 공개 아카이브 캡처                                                                                                                                           |
+| 러브라이브 BI    | `game-bi.webp`                                        | 원본 BI 매출 화면, 가상 수치                                                                                                                                                 |
+| PDP              | `pdp-schedule.webp`                                   | 원본 패키지 일정 컴포넌트를 가상의 담당자, 업무, 휴무 데이터로 렌더링한 화면                                                                                                 |
+| 에테르나 GM Tool | `eterna-gm.webp`                                      | 블러 처리한 유저 검색 화면                                                                                                                                                   |
+| 게임 플랫폼      | `voyager-platform/{login,promotion,unity-guide}.webp` | 모바일 로그인, 일본어 홍보 페이지, Unity WebView 연동 가이드 캡처                                                                                                            |
+| FRAME            | `frame.webp`                                          | 프레시지 FRAME 공개 소개 이미지. [프레시지 보도자료](https://corp.fresheasy.co.kr/board/press/149), [이미지 게재 기사](https://economist.co.kr/article/view/ecn202411260021) |
+| ALIGO            | `aligo.webp`                                          | 2026년 9월 공개 메인 화면 캡처. [공개 사이트](https://smartsms.aligo.in/), [Node.js 예제 공지](https://smartsms.aligo.in/qna/popup_notice.html?cp=8)                         |
 
-## 보이저 플랫폼 어드민 (이전 캡처 기록)
-
-- 원본: `C:/Users/김찬태/Downloads/code/project/voyagerkr/platform-frontend-admin`
-- 캡처: `public/projects/platform-original.png`
-- 원본 경로: `/ko/permission/company`.
-- 원본 Next.js, React, shadcn/ui 컴포넌트 및 CSS를 그대로 사용했습니다.
-- 운영 서버가 없어 실행 사본의 proxy와 API 응답만 로컬 캡처용으로 교체했습니다. 예시 회사명에 `(예시)`를 표시했습니다.
-- 설명 근거: `src/layout/sidebar.tsx`, `src/types/permission`, `src/lib/queries`, 기존 포트폴리오의 공통 패키지 개발 경험.
-
-## 에테르나 GM Tool 추가
-
-- 원본: `C:/Users/김찬태/Downloads/code/project/voyagerkr/platform-frontend-eterna`
-- 설명 근거: `src/app/[lang]/(private)/user-list/client.tsx`, `user-list/_components`, `notice`, `src/types/user.ts`.
-- 플랫폼 사이트와 별도 프로젝트로 추가했습니다. 실행을 다시 시도해 원본 유저 검색, 닉네임·상태 관리 팝업을 캡처했습니다. 운영 서버 대신 로컬 테스트 유저 4명을 사용했습니다.
-- 캡처: `public/projects/gm-original.png`, `public/projects/gm.apng`. 원본 UI 파일은 변경하지 않았으며 실행 사본의 proxy, 사용자 조회 API, 개발 표시 설정만 조정했습니다.
-- 플랫폼 카드의 이미지 로딩 실패는 Next.js 이미지 변환 경로를 거치지 않고 저장된 PNG를 직접 표시하도록 수정했습니다. 전체 카드 이미지가 브라우저에서 정상 로드되는 것을 확인했습니다.
-
-## 보이저 게임 BI 캡처
-
-- 원본: `C:/Users/김찬태/Downloads/code/frontend/frontend`
-- 캡처: `public/projects/bi-original.png`
-- 원본 경로: `/ko/sales`.
-- 원본 Google Charts와 카드 구성, 언어 선택, 다운로드 UI, 스타일을 그대로 사용했습니다.
-- 운영 서버가 없어 실행 사본의 proxy와 API 연결만 로컬 테스트 응답으로 교체했습니다. 원본 응답 타입에 맞춘 가상 수치이며 실제 실적이 아닙니다.
-- 설명 근거: `src/layout/sidebar.tsx`, `src/app/(private)/[lang]/sales/client.tsx`, `card-bar.tsx`, `card-pie.tsx`.
-
-## 보이저 공식 홈페이지
-
-- 원본: `C:/Users/김찬태/Downloads/code/project/voyagerkr/official-site`
-- 캡처: `public/projects/voyager-archive.png`
-- 사용자가 제공한 [2026-02-23 아카이브](https://web.archive.org/web/20260223175931/https://www.voyagergames.gg/ko)의 실제 브라우저 화면입니다.
-- 설명은 원본 메인 화면, 언어별 사전, 게임·뉴스·채용 경로를 확인해 작성했습니다.
-- 프로젝트 기간은 기존 보이저 프로젝트 기간을 사용했습니다. 개별 착수·완료일이 별도로 검증된 것은 아닙니다.
-
-## 알리고
-
-- 캡처: `public/projects/aligo.png`
-- [알리고 공개 사이트](https://smartsms.aligo.in)의 2026-09-09 실제 브라우저 화면입니다.
-- 현재 사이트는 재직 당시 UI와 다를 수 있음을 팝업에 표시했습니다.
-- 담당 작업은 기존 경력에 기재된 문자·카카오톡 서비스 및 사내 대시보드 개발에 한정했습니다. 소스가 제공되지 않아 구체적인 프레임워크는 추정하지 않았습니다.
-
-## 포트폴리오 구성
-
-### APNG 캡처
-
-원본 브라우저 화면을 여러 프레임으로 캡처한 뒤 APNG로 인코딩했습니다. 프레임 사이에 새로운 화면을 합성하지 않았습니다. 브라우저 캡처 간격이 일정하지 않아 실시간 영상과 같은 프레임 속도를 보장하지 않으며, 스크롤과 편집 화면은 주요 상태를 보여 주는 짧은 반복 시퀀스입니다.
-
-| 파일                   | 캡처한 동작                                                 |
-| ---------------------- | ----------------------------------------------------------- |
-| `platform-site.apng`   | 원본 로고 애니메이션 (외부 영상·버튼 이미지 로딩 제한 유지) |
-| `gm.apng`              | 테스트 유저 목록과 닉네임·상태 팝업                         |
-| `heodak-fo.apng`       | 홈 배너 전환                                                |
-| `heodak-bo.apng`       | 전시 템플릿 선택 전환                                       |
-| `bi.apng`              | 매출 차트 화면 스크롤                                       |
-| `voyager-archive.apng` | 원본 아카이브의 메인·게임 섹션 스크롤                       |
-| `aligo.apng`           | 공개 사이트의 메인 화면 스크롤                              |
-
-카드와 팝업에 APNG를 직접 표시합니다. 재생을 끄면 기존 PNG를 표시하며, 시스템의 동작 줄이기 설정도 반영합니다. 원본 프레임과 인코딩 도구는 `.capture/frames` 및 `.capture/encode-apng.py`에 보관하며 배포하지 않습니다.
-
-- 설명 및 이미지 경로: `data/portfolio.ts`
-- 프로젝트 팝업: `components/portfolio/project-dialog.tsx`
-- 원본 실행 사본과 캡처용 설정: `.capture/` (로컬 전용, 배포 제외)
-- 재구성 페이지 경로 `/project-previews/*`는 삭제했습니다.
+단기 근로 매칭 앱의 알파 화면과 사내 지표·업무 데이터는 공개 자료가 확인된 범위에서 설명과 작업 흐름으로 표시했습니다. 원본 캡처와 이전 APNG는 로컬 `.capture/`에 보존했습니다.

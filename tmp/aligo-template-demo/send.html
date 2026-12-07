@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>친구톡 발송</title>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="common.js"></script>
+  <script defer src="send.js"></script>
+</head>
+<body>
+<header><nav aria-label="카카오톡 메시지 메뉴"><a href="index.html">템플릿 등록</a><a href="send.html" aria-current="page">친구톡 발송</a></nav></header>
+<main>
+  <h1>친구톡 발송</h1>
+  <form id="send-form" autocomplete="off">
+    <div class="two-column">
+      <div>
+        <div class="form-row"><label for="message-title" class="row-label">제목</label><input id="message-title" type="text" placeholder="제목을 입력하세요 (선택)"></div>
+        <div class="form-row"><label for="message-body" class="row-label">내용 <span class="required">*</span></label><div>
+          <textarea id="message-body" rows="10" placeholder="보낼 내용을 입력하세요." aria-describedby="message-help" required></textarea>
+          <p class="hint" id="message-help">받는 사람마다 내용을 바꾸려면 <code>#{이름}</code>처럼 입력하세요. 전송 대상 표에 대치문자 열이 추가됩니다.</p>
+        </div></div>
+      </div>
+      <aside class="preview" id="preview" aria-label="친구톡 미리보기"></aside>
+    </div>
+    <div class="form-row recipients"><span class="row-label">전송 대상</span><div class="recipient-body">
+      <div class="recipient-tools">
+        <strong>직접입력</strong>
+        <div class="options"><span id="row-summary" class="summary" aria-live="polite"></span><button type="button" id="details">상세보기</button></div>
+      </div>
+      <p class="hint" id="grid-help">표에서 직접 입력하거나, 엑셀에서 복사한 셀을 시작 칸에 붙여넣으세요. 휴대폰번호는 앞자리 0이 유지되도록 엑셀에서 텍스트로 설정하세요.</p>
+      <div class="table-scroll"><table aria-label="전송 대상 직접 입력" aria-describedby="grid-help"><thead id="recipient-head"></thead><tbody id="recipient-rows"></tbody></table></div>
+      <div class="options grid-actions"><button type="button" id="add-row">＋ 행 추가</button><button type="button" id="example-rows">예제 데이터 넣기</button></div>
+      <p id="paste-status" class="status" role="status"></p>
+    </div></div>
+    <div class="form-row"><span class="row-label" id="time-label">전송 시간</span><div><div role="group" aria-labelledby="time-label" class="options"><label><input type="radio" name="timing" value="now" checked> 즉시</label><label><input type="radio" name="timing" value="scheduled"> 예약</label></div><input type="datetime-local" id="schedule" aria-label="예약 발송 시간" hidden></div></div>
+    <div class="form-row"><span class="row-label">포인트</span><div>발송 요청 <strong id="request-count">0</strong>건 <p class="hint">시연용 발송 가능 건수 <strong>6,486</strong>건</p></div></div>
+    <div class="actions"><button type="submit" class="primary">친구톡 발송하기</button></div>
+    <p id="send-status" class="status" role="status"></p>
+    <p class="footnote">발송 요청을 시뮬레이션하는 화면입니다. 실제 메시지는 전송되지 않습니다.</p>
+  </form>
+</main>
+<dialog id="detail-dialog"><div class="dialog-head"><h2 id="detail-title">전송 대상 상세</h2><form method="dialog"><button>닫기</button></form></div><div id="detail-content"></div></dialog>
+</body>
+</html>

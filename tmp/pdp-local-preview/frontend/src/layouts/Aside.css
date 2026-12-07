@@ -1,0 +1,119 @@
+aside {
+  width: var(--aside-width);
+  background: var(--menu-bg);
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  font-family: Poppins, sans-serif;
+  z-index: 103;
+  transition: all 50ms ease;
+}
+
+aside.minify .aside-body ul li span {
+  text-indent: -9999px;
+}
+
+aside.minify .aside-body ul li a strong {
+  display: none;
+}
+
+aside .aside-header {
+  height: 4.688rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: 1.25rem;
+  padding-inline-end: 1.25rem;
+  border-block-end: 1px solid var(--menu-border-color);
+}
+
+aside .aside-header a {
+  display: block;
+  text-align: center;
+}
+
+aside .aside-header a img {
+  max-width: 80%;
+}
+
+aside .aside-body ul {
+  margin: 0;
+  padding: 0;
+}
+
+aside .aside-body ul li {
+  list-style: none;
+}
+
+aside .aside-body ul li span {
+  display: block;
+  color: var(--category-name-color);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 25px 25px 10px 25px;
+  white-space: nowrap;
+  opacity: 0.7;
+  position: relative;
+}
+
+aside .aside-body ul li a {
+  padding: 0.6rem 1.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--menu-prime-color);
+  font-weight: 400;
+  border-radius: 5px;
+}
+
+aside .aside-body ul li a.active {
+  background: var(--menu-border-color);
+}
+
+aside .aside-body ul li a svg {
+  margin-inline-end: 0.625rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: var(--menu-prime-color);
+}
+
+@media (max-width: 575px) {
+  :root {
+    --aside-width: 100%;
+  }
+  aside ul {
+    display: flex;
+    border-bottom: 1px solid var(--menu-border-color);
+  }
+
+  aside .aside-body ul li span {
+    display: none;
+  }
+
+  aside .aside-body ul li a {
+    padding: 0.5rem 1rem;
+  }
+
+  aside .aside-body ul li a svg {
+    margin-inline-end: 0;
+  }
+
+  aside .aside-body ul li a strong {
+    display: none;
+  }
+}
+@media (min-width: 576px) {
+  :root {
+    --aside-width: 16.875rem;
+  }
+  aside {
+    height: 100%;
+  }
+
+  /* 줄였을경우 */
+  aside.minify {
+    width: 5rem;
+  }
+}

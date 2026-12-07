@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>알림톡 템플릿 등록</title>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="common.js"></script>
+  <script defer src="registration.js"></script>
+</head>
+<body>
+<header><nav aria-label="카카오톡 메시지 메뉴"><a href="index.html" aria-current="page">템플릿 등록</a><a href="send.html">친구톡 발송</a></nav></header>
+<main>
+  <h1>템플릿 등록하기</h1>
+  <form id="registration" autocomplete="off">
+    <div class="form-row"><span class="row-label" id="method-label">등록 방법</span><div role="group" aria-labelledby="method-label" class="options"><label><input type="radio" name="method" value="direct" checked> 직접입력</label><label><input type="radio" name="method" value="agency"> 템플릿 등록 대행</label><p id="agency-note" class="hint" hidden>등록 대행은 시연 화면에서 선택만 할 수 있습니다.</p></div></div>
+    <div class="form-row"><label for="channel" class="row-label">카카오채널 ID <span class="required">*</span></label><input id="channel" value="@알리고테스트2" required></div>
+    <div class="form-row"><label for="template-name" class="row-label">템플릿명 <span class="required">*</span></label><input id="template-name" placeholder="예. 주문 완료 안내" maxlength="100" required></div>
+    <div class="form-row"><span class="row-label">불러오기</span><div class="options"><button type="button" id="saved">저장된 템플릿</button><button type="button" id="examples">예제 보기</button></div></div>
+    <div class="two-column">
+      <div>
+        <div class="form-row"><span id="emphasis-label" class="row-label">강조 유형</span><div role="radiogroup" aria-labelledby="emphasis-label" class="options"><label><input type="radio" name="emphasis" value="NONE"> 기본형</label><label><input type="radio" name="emphasis" value="TEXT" checked> 강조표기형</label><label><input type="radio" name="emphasis" value="IMAGE"> 이미지형</label></div></div>
+        <div id="text-fields">
+          <div class="form-row"><label for="subtitle" class="row-label">서브타이틀</label><div><input id="subtitle" value="[알리고 문자 테스트]" maxlength="22"><small class="counter" data-count="subtitle"></small></div></div>
+          <div class="form-row"><label for="headline" class="row-label">타이틀</label><div><input id="headline" value="주문이 완료 되었어요!" maxlength="28"><small class="counter" data-count="headline"></small></div></div>
+        </div>
+        <div class="form-row" id="image-fields" hidden><label for="image-file" class="row-label">템플릿 이미지</label><div>
+          <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp">
+          <p class="hint">PNG, JPG, WebP 이미지를 올리면 800 × 400 크기로 맞춰 표시합니다.</p>
+          <span id="image-inspector" class="options" hidden><span id="image-name"></span><button id="remove-image" type="button">이미지 삭제</button></span>
+          <p id="image-error" class="error" role="status"></p>
+        </div></div>
+        <div class="form-row"><label for="message" class="row-label">본문 <span class="required">*</span></label><div>
+          <textarea id="message" rows="8" maxlength="1000" required>■ 제품명 : #{제품명}
+■ 송장번호 : #{송장번호}
+■ 택배사 : #{택배사}</textarea>
+          <div class="text-tools"><button type="button" data-symbols="special">특수문자</button><button type="button" data-symbols="emoji">이모티콘</button></div>
+          <div id="symbols" class="options" hidden></div>
+          <p class="hint"><strong>변수 등록 방법</strong><br>받는 사람마다 다른 내용은 <code>#{변수명}</code>으로 입력하세요. 예를 들어 <code>#{제품명}</code>을 넣으면 발송 화면에서 제품명을 입력할 수 있습니다. 변수는 최대 20개까지 등록할 수 있습니다.</p>
+        </div></div>
+        <div class="form-row"><label for="extra" class="row-label">부가정보</label><div><textarea id="extra" rows="3" maxlength="500" placeholder="이용 안내 등 보조 정보를 입력하세요."></textarea><small class="counter" data-count="extra"></small></div></div>
+        <div class="form-row"><span class="row-label">채널 추가</span><label class="check"><input id="channel-add" type="checkbox" checked> 채널을 추가하고 광고와 마케팅 메시지를 카카오톡으로 받기</label></div>
+        <div class="form-row"><label for="button-type" class="row-label">버튼</label><div>
+          <div class="options button-control"><select id="button-type"><option value="WL">웹링크</option><option value="AL">앱링크</option><option value="DS">배송조회</option><option value="BK">봇키워드</option><option value="MD">메시지전달</option></select><button type="button" id="add-button">＋ 버튼 추가</button></div>
+          <div id="buttons"></div>
+        </div></div>
+        <div class="form-row"><span class="row-label">보안 템플릿</span><label class="check"><input id="secure" type="checkbox"> 모바일에서만 알림톡 조회 가능</label></div>
+      </div>
+      <aside class="preview" aria-label="알림톡 미리보기" id="preview"></aside>
+    </div>
+    <div class="actions"><button type="submit" class="primary">템플릿 등록 신청</button><button type="button" id="reset">초기화</button></div>
+    <p id="status" class="status" role="status"></p>
+    <p class="footnote">시연용 화면입니다. 등록 신청을 누르면 이 브라우저에 템플릿이 저장됩니다.</p>
+  </form>
+</main>
+<dialog id="picker"><div class="dialog-head"><h2 id="picker-title"></h2><form method="dialog"><button>닫기</button></form></div><div id="picker-content"></div></dialog>
+</body>
+</html>

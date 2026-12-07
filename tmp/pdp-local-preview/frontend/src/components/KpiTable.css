@@ -1,0 +1,8 @@
+.table-user-name {
+  width: 80px;
+  text-align: center;
+}
+
+.kpi-table-header {
+  top: calc(-1rem - 1px) !important;
+}

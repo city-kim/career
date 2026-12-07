@@ -1,47 +1,53 @@
-'use client'
+import {
+  additionalProjects,
+  experiences,
+  featuredProjectCards,
+} from '@/data/portfolio'
+import { FeaturedProjectCard } from './featured-project-card'
+import { ProjectListItem } from './project-list-item'
+import { SectionHeading } from './shared'
 
-import { useEffect, useState } from 'react'
-import type { Project } from '@/data/portfolio'
-import { projects } from '@/data/portfolio'
-import { ProjectCard } from './project-card'
-import { ProjectDialog } from './project-dialog'
-import { SectionCue, SectionHeading } from './shared'
+export function FeaturedProjectsSection() {
+  return (
+    <section className="portfolio-section" id="featured-projects">
+      <SectionHeading>대표 프로젝트</SectionHeading>
+      <ul className="grid gap-x-6 gap-y-8 lg:grid-cols-2">
+        {featuredProjectCards.map((project) => (
+          <FeaturedProjectCard key={project.slug} project={project} />
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 export function ProjectsSection() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-  const [animate, setAnimate] = useState(true)
-  useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setAnimate(!motion.matches)
-    update()
-    motion.addEventListener('change', update)
-    return () => motion.removeEventListener('change', update)
-  }, [])
   return (
-    <section
-      className="mx-auto w-full max-w-6xl px-5 sm:px-8 scroll-mt-2 pt-18 pb-6 sm:pt-28"
-      id="work"
-    >
-      <SectionHeading>Featured Projects</SectionHeading>
-      <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard
-            project={project}
-            featured={false}
-            key={project.no}
-            onOpen={() => setSelectedProject(project)}
-            animate={animate}
-          />
-        ))}
+    <section className="portfolio-section" id="work">
+      <div className="scroll-mt-8 sm:scroll-mt-10" id="other-work">
+        <SectionHeading>기타 프로젝트</SectionHeading>
       </div>
-      {selectedProject && (
-        <ProjectDialog
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-          animate={animate}
-        />
-      )}
-      <SectionCue href="#contact" label="연락 섹션으로 이동" />
+      <div className="divide-y divide-zinc-300 dark:divide-zinc-700">
+        {experiences.map(({ company }) => {
+          const companyProjects = additionalProjects.filter(
+            (project) => project.company === company,
+          )
+          if (!companyProjects.length) return null
+
+          return (
+            <section
+              className="grid gap-3 py-5 first:pt-0 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6 sm:py-6"
+              key={company}
+            >
+              <h3 className="font-heading text-xl font-semibold">{company}</h3>
+              <ul className="divide-y divide-zinc-900/10 dark:divide-white/10">
+                {companyProjects.map((project) => (
+                  <ProjectListItem key={project.slug} project={project} />
+                ))}
+              </ul>
+            </section>
+          )
+        })}
+      </div>
     </section>
   )
 }

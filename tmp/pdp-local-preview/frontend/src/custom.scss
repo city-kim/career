@@ -1,0 +1,98 @@
+@import 'bootstrap';
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+
+$pdp-green: rgb(47, 157, 74);
+$pdp-blue: rgb(35, 114, 224);
+$pdp-secondary: #777;
+$pdp-black: #232527;
+$pdp-white: #fff;
+
+:root {
+  /* header */
+  --header-bg-white: #fff;
+  --header-bg: var(--header-bg-white);
+  --header-border-color: #f3f3f3;
+  --header-prime-color: #536485;
+  --header-height: calc(4.688rem - 3px);
+  /* aside */
+  --menu-bg: var(--header-bg-white);
+  --menu-prime-color: #444;
+  --menu-border-color: #e2e2e2;
+  --category-name-color: #a0a0a0;
+  /* body */
+  --body-bg-rgb: 247, 248, 249;
+  /* default font */
+  --bs-font-sans-serif: 'Noto Sans KR', 'roboto', Sans-Serief;
+  --pdp-black: #{$pdp-black};
+  --pdp-tab-1: #444;
+  --pdp-tab-2: #636363;
+  --pdp-tab-3: #a0a0a0;
+  --pdp-divider: #e2e2e2;
+  --pdp-bg-odd: #f3f3f3;
+  --pdp-green: #{$pdp-green};
+  --pdp-blue: #{$pdp-blue};
+  --pdp-secondary: #{$pdp-secondary};
+}
+
+html {
+  font-size: 12px;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.btn-primary {
+  @include button-variant(
+    $pdp-green,
+    //bg
+    darken($pdp-green, 7.5%),
+    // border
+    $pdp-white,
+    // color
+    darken($pdp-green, 5%),
+    // hover bg
+    darken($pdp-green, 10%),
+    // hover border
+    $pdp-white // hover color
+  );
+}
+
+.btn-success {
+  @include button-variant(
+    $pdp-blue,
+    //bg
+    darken($pdp-blue, 7.5%),
+    // border
+    $pdp-white,
+    // color
+    darken($pdp-blue, 5%),
+    // hover bg
+    darken($pdp-blue, 10%),
+    // hover border
+    $pdp-white // hover color
+  );
+}
+
+.btn-secondary {
+  @include button-variant(
+    $pdp-secondary,
+    //bg
+    darken($pdp-secondary, 7.5%),
+    // border
+    $pdp-white,
+    // color
+    darken($pdp-secondary, 5%),
+    // hover bg
+    darken($pdp-secondary, 10%),
+    // hover border
+    $pdp-white // hover color
+  );
+}
+
+.bg-pdp-tab-1 {
+  background-color: var(--pdp-tab-1) !important;
+}
+.bg-pdp-green {
+  background-color: var(--pdp-green) !important;
+}
