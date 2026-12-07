@@ -1,0 +1,254 @@
+- banner:
+  - navigation:
+    - link:
+      - /url: https://career.rememberapp.co.kr/job/postings
+    - link "채용공고":
+      - /url: https://career.rememberapp.co.kr/job/postings
+    - link "커넥트":
+      - /url: https://connect.rememberapp.co.kr/
+    - link "프로필":
+      - /url: https://profile.rememberapp.co.kr/
+    - link "커뮤니티":
+      - /url: https://community.rememberapp.co.kr/main
+    - link "컨텐츠":
+      - /url: https://prologue.rememberapp.co.kr/
+    - text: 아카데미
+    - separator
+    - link "명함관리":
+      - /url: https://card.rememberapp.co.kr/
+  - paragraph:
+    - button:
+  - button "avatar 김찬태":
+    - img "avatar"
+    - generic: 김찬태
+  - separator
+  - button "기업 서비스":
+    - text: 기업 서비스
+- generic: 프로필 편집
+- heading "소개" [level=3]
+- button "공개 범위 설정 전체 (커넥트, 채용 서비스) 공개":
+  - generic: 공개 범위 설정
+  - generic: 전체 (커넥트, 채용 서비스) 공개
+- generic: 나의 전문성을 충분히 표현할 수 있도록 100자 이상 작성을 권장합니다.
+- tablist:
+  - tab "커넥트용":
+    - generic: 커넥트용
+  - tab "채용 서비스용 *" [active] [selected]
+- tabpanel:
+  - textbox "본인의 전문성 및 핵심 역량을 소개해 주세요.": 기획부터 개발, PM까지 폭넓게 경험한 프론트엔드 개발자입니다. 스타트업과 SI 환경에서 9년간 웹 서비스를 개발·개선해 왔으며, 사용자 경험과 커뮤니케이션을 중시하는 개발 문화를 추구합니다. 2023년부터는 HD마켓, 허닭몰 커머스, FRAME 등 다양한 커머스 및 내부 시스템 프로젝트에서 프론트엔드 주요 로직을 리딩하며, 기술 품질과 사용자 편의성 모두를 만족하게 하는 개발을 이어오고 있습니다. 서비스를 단순히 “개발”하기보다는 기획/디자인/개발이 함께 고민하고 조율하는 과정을 중요하게 여깁니다. 동료들이 물리적으로 어려운 사항을 요구하여도 안 된다고 만 하지 않고, 최대한 비슷하거나 가능한 방향을 제시합니다. 의도를 확인하여 모두가 만족할 수 있는 해결책 또는 방법을 찾아 내려 노력하고 단순히 일을 한다는 생각만 가지지 않고 더 나은 경험을 선사한다는 생각으로 작업합니다. 서비스와 기능을 이해하고 기획, 설계를 함께 고민하며 더 나은 제품을 만드는 것을 즐깁니다. 최근에는 Next. JS, TypeScript, Atomic Design, Monorepo 기반 구조를 활용하여 재사용성과 유지 보수성을 고려한 UI 아키텍처를 설계하고 있습니다. 허닭몰 커머스 프로젝트에서는 S3 + Cloud Front를 기반으로 정적 자산 최적화를 수행하고, Storybook + Chromatic, Playwright 기반의 테스트 환경을 구축하여 QA 효율을 향상시켰습니다. 알리는사람들에서는 4명의 인원으로 시작해 20억 매출을 내던 조직이, 30명 규모와 200억 매출 이상으로 성장해 가는 과정을 함께했고, 프레시지에서는 100만 명 이상의 사용자가 방문하는 커머스 사이트를 리뉴얼하고, 입점 셀러를 관리하는 어드민 시스템과 운영 기능을 개발하며 서비스 구조를 전반적으로 개선하는 데 기여했습니다. 단순히 UI를 구현하는 데 그치지 않고, 서비스의 사용 목적과 흐름을 파악해 비즈니스 로직과 사용자 경험을 모두 고려한 설계를 지향해왔습니다. 그사이 수많은 기능을 만들고, 개선하고, 때로는 지우며, "더 나은 경험은 무엇인가"를 계속 고민하는 개발자로 성장해 왔습니다. 앞으로도 저는 팀원과의 신뢰, 효율적인 커뮤니케이션, 견고한 기술 기반을 통해 지속 가능한 서비스와 사용자 중심의 UI/UX를 구현하는 프론트엔드 개발자가 되겠습니다.
+  - generic: 1152/5000
+- checkbox "서비스별 설명 별도 관리하기" [checked]
+- generic: 서비스별 설명 별도 관리하기
+- heading "경력" [level=3]
+- generic: 중요
+- list:
+  - listitem: 재직 회사와 재직 기간, 담당하신 업무를 상세히 작성해주세요.
+  - listitem: 업무 상세 내용을 작성하실 때 역할과 성과에 대해 자세히 작성해주세요. 성과를 정리해주시면 적합한 제안을 받을 수 있습니다.
+  - listitem: 경력은 편집 완료 후 시간순으로 자동 정렬됩니다.
+- button "경력 불러오기"
+- button "직접 입력하기"
+- term:
+  - generic: 주식회사 보이저
+  - button:
+- definition: 플랫폼실
+- separator
+- definition: 팀원
+- definition: 2025.08 ~ 2026.03 (8개월)
+- button "AI로 써보기":
+  - generic: AI로 써보기
+- img "avatar"
+- term:
+  - generic: 주식회사프레시지
+  - button:
+- definition: 시스템개발팀
+- separator
+- definition: 선임Manager
+- definition: 2023.11 ~ 2025.08 (1년 10개월)
+- button "AI로 써보기":
+  - generic: AI로 써보기
+- img "avatar"
+- term:
+  - generic: (주)알리는사람들
+  - button:
+- definition: 알리고 문자팀
+- separator
+- definition: 과장
+- definition: 2017.10 ~ 2023.05 (5년 8개월)
+- button "AI로 써보기":
+  - generic: AI로 써보기
+- term:
+  - generic: 장플레이스랩
+  - button:
+- definition: 개발팀
+- separator
+- definition: 사원
+- definition: 2016.09 ~ 2017.06 (10개월)
+- button "AI로 써보기":
+  - generic: AI로 써보기
+- heading "학력" [level=3]
+- generic: 중요
+- button:
+- generic: 학력 정보가 있으면 없는 경우보다 제안받을 확률이 훨씬 높습니다.
+- img "avatar"
+- term:
+  - generic: 학점은행제
+  - button:
+- definition: 학사
+- separator
+- definition: 컴퓨터공학
+- definition: 2023 - 현재 재학 중
+- heading "직무" [level=3]
+- generic: 중요
+- button "공개 범위 설정 전체 (커넥트, 채용 서비스) 공개":
+  - generic: 공개 범위 설정
+  - generic: 전체 (커넥트, 채용 서비스) 공개
+- list:
+  - textbox: 프론트엔드
+  - button "직무 선택":
+    - generic: 직무 선택
+- heading "전문 분야·스킬" [level=3]
+- generic: 중요
+- button "공개 범위 설정 전체 (커넥트, 채용 서비스) 공개":
+  - generic: 공개 범위 설정
+  - generic: 전체 (커넥트, 채용 서비스) 공개
+- list:
+  - listitem: 직무 관련 키워드, 보유 스킬을 입력해 주세요.
+  - listitem: 전문 분야·스킬 관련 키워드가 있으면 이에 맞는 적합한 공고를 추천해 드립니다.
+  - listitem: 전문 분야·스킬을 검색어로 활용하므로, 많이 입력하실 수록 더 많은 제안을 받을 수 있습니다.
+- 'textbox "직무 키워드나 스킬 입력 (예: M&A)"'
+- heading "선택한 스킬" [level=6]
+- list:
+  - text: Node.js
+  - button:
+  - text: Typescript
+  - button:
+  - text: Vue
+  - button:
+  - text: Next.js
+  - button:
+  - text: React
+  - button:
+  - text: AWS
+  - button:
+- heading "비슷한 직무의 사람들이 선택했어요!" [level=6]
+- listitem: JavaScript
+- listitem: TypeScript
+- listitem: CSS
+- listitem: HTML
+- listitem: Git
+- listitem: Storybook
+- listitem: Redux
+- listitem: Vue.js
+- listitem: Zustand
+- listitem: Figma
+- listitem: RESTful API
+- listitem: Webpack
+- heading "외국어" [level=3]
+- button:
+- button "공개 범위 설정 전체 (커넥트, 채용 서비스) 공개":
+  - generic: 공개 범위 설정
+  - generic: 전체 (커넥트, 채용 서비스) 공개
+- generic: 언어 선택
+- generic: 수준 선택
+- button:
+- heading "웹사이트·블로그" [level=3]
+- button:
+- button "공개 범위 설정 전체 (커넥트, 채용 서비스) 공개":
+  - generic: 공개 범위 설정
+  - generic: 전체 (커넥트, 채용 서비스) 공개
+- list:
+  - text: ·
+  - textbox "웹사이트나 블로그 입력": https://city-kim.tistory.com
+  - button:
+- heading "강의·자문 활동" [level=3]
+- button:
+- button "공개 범위 설정 전체 (커넥트, 채용 서비스) 공개":
+  - generic: 공개 범위 설정
+  - generic: 전체 (커넥트, 채용 서비스) 공개
+- list:
+  - text: ·
+  - generic: 제목 *
+  - textbox "강의나 자문 활동 내역 입력"
+  - generic: 활동시기
+  - generic: YYYY.MM
+  - textbox "YYYY.MM"
+  - button:
+- heading "논문·저서" [level=3]
+- button:
+- button "공개 범위 설정 전체 (커넥트, 채용 서비스) 공개":
+  - generic: 공개 범위 설정
+  - generic: 전체 (커넥트, 채용 서비스) 공개
+- list:
+  - text: ·
+  - generic: 제목 *
+  - textbox "논문이나 저서 제목 입력"
+  - generic: 발행연월
+  - generic: YYYY.MM
+  - textbox "YYYY.MM"
+  - button:
+- heading "기사" [level=3]
+- button:
+- button "공개 범위 설정 전체 (커넥트, 채용 서비스) 공개":
+  - generic: 공개 범위 설정
+  - generic: 전체 (커넥트, 채용 서비스) 공개
+- list:
+  - text: ·
+  - generic: 제목 *
+  - textbox "기사를 표시할 텍스트 입력"
+  - generic: 링크·URL *
+  - textbox "기사 링크 입력"
+- heading "수상 및 기타이력" [level=3]
+- button:
+- button "공개 범위 설정 전체 (커넥트, 채용 서비스) 공개":
+  - generic: 공개 범위 설정
+  - generic: 전체 (커넥트, 채용 서비스) 공개
+- list:
+  - text: ·
+  - textbox "특허, 직무 교육, 수상 이력 등 입력"
+- heading "자격증" [level=3]
+- button:
+- button "공개 범위 설정 전체 (커넥트, 채용 서비스) 공개":
+  - generic: 공개 범위 설정
+  - generic: 전체 (커넥트, 채용 서비스) 공개
+- list:
+  - text: ·
+  - textbox "보유하신 자격증을 입력": 정보처리산업기사
+  - button:
+- complementary:
+  - heading "프로필 완성하기" [level=3]
+  - generic: 완료
+  - list:
+    - generic: 프로필 사진
+    - generic: 자기 소개
+    - generic: 경력 정보
+    - generic: 경력 연차
+    - generic: 스킬
+    - generic: 학력
+  - img "health"
+  - generic: 경력 불러오기
+  - generic: 클릭 한 번으로 프로필을 채우세요
+- button "뒤로가기"
+- button "완료"
+- contentinfo:
+  - link "Remember 회사소개":
+    - /url: https://corp.remember.co.kr
+  - link "이용약관":
+    - /url: https://page.rememberapp.co.kr/terms/service
+  - link "개인정보처리방침":
+    - /url: https://page.rememberapp.co.kr/terms/privacy
+  - link "도움말":
+    - /url: https://support.rememberapp.co.kr/hc/ko/categories/360000055142
+  - button "기업용 서비스":
+    - generic: 기업용 서비스
+  - text: "Remember 대표전화 : 02-556-4202"
+  - text: "06235 서울시 강남구 테헤란로 134, 5,6,9층 (역삼동, 포스코타워 역삼) (대표자:최재호, 송기홍) 사업자등록번호 : 211-88-81111"
+  - 'link "통신판매업 신고번호: 2016-서울강남-03104호"':
+    - /url: https://www.ftc.go.kr/bizCommPop.do?wrkr_no=2118881111
+  - text: "| 직업정보제공사업 신고번호: 서울강남 제2019-11호 | 유료직업소개사업 신고번호: 2020-3220237-14-5-00003 | 국외 유료직업소개사업 신고번호: F1200020240004"
+  - text: Copyright Remember & Company All rights reserved.
+- alert: 리멤버 - 리멤버 프로필
+- generic: 건강보험공단의 경력 정보를 불러와
+- generic: 내 프로필에 한 번에 입력할 수 있어요!
+- tooltip "건강보험공단의 경력 정보를 불러와 내 프로필에 한 번에 입력할 수 있어요!":
+  - generic: 건강보험공단의 경력 정보를 불러와
+  - generic: 내 프로필에 한 번에 입력할 수 있어요!

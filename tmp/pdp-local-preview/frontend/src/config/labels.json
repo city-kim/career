@@ -1,0 +1,65 @@
+{
+  "sample": {
+    "applicationDate": "신청일",
+    "productName": "요청자_제품명_중량g",
+    "productStorageType": "제품유형",
+    "productDate": "생산예정일",
+    "producerType": "제조원",
+    "arrivalDate": "도착예정일",
+    "arrivalRemark": "도착 관련 메모",
+    "arrivalStatusType": "도착상태"
+  },
+  "account": {
+    "name": "사이트",
+    "username": "아이디",
+    "password": "비밀번호",
+    "description": "메모",
+    "address": "주소"
+  },
+  "assignments": {
+    "name": "프로젝트명",
+    "number": "건수",
+    "mainId": "종류",
+    "mainName": "종류",
+    "subCategoryName": "구분",
+    "subCategoryId": "구분",
+    "channelType": "채널",
+    "responsible": "PM/팀",
+    "department": "영업담당 부서",
+    "kickOffStartDate": "프로젝트 인입일자",
+    "requestFormType": "의뢰서 유무",
+    "targetDay": "런칭 일정",
+    "requiredCount": "필요인원",
+    "assignedCount": "투입인원",
+    "noticeCheckType": "모두의 프로젝트",
+    "memo": "특이사항(메모)",
+    "packageStatusType": "프로젝트 상태",
+    "adminName": "담당디자이너"
+  },
+  "photo": {
+    "workDate": "업무일자",
+    "date": "업무일자",
+    "adminId": "담당자",
+    "title": "제목",
+    "content": "내용",
+    "colorType": "구분",
+    "channelType": "요청 채널",
+    "acceptType": "요청 수락 상태",
+    "sampleReceivedStatusType": "샘플 수령 상태",
+    "adminName": "담당자",
+    "designerId": "담당디자이너"
+  },
+  "work": {
+    "rojectPackageAdminId": "관리자 ID",
+    "startDate": "날짜",
+    "endDate": "종료일",
+    "workType": "업무종류",
+    "content": "업무내용"
+  },
+  "vacation": {
+    "startDate": "날짜",
+    "endDate": "종료일",
+    "content": "휴가내용",
+    "vacationType": "휴가종류"
+  }
+}

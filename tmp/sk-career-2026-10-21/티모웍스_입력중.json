@@ -1,0 +1,34 @@
+[
+  {
+    "placeholder": "회사명",
+    "value": "주식회사 티모웍스"
+  },
+  {
+    "placeholder": "입사일",
+    "value": "2026.06"
+  },
+  {
+    "placeholder": "퇴사일",
+    "value": ""
+  },
+  {
+    "placeholder": "직급/직책",
+    "value": "개발자"
+  },
+  {
+    "placeholder": "근무부서",
+    "value": ""
+  },
+  {
+    "placeholder": "담당업무",
+    "value": "HR 솔루션 도입 비용 부담을 줄이기 위해 사내 근태관리 도구를 개발한 뒤, 외부 기업도 이용할 수 있는 SaaS로 확장했습니다. 회사의 일본 시장 진출 방향에 맞춰 한국과 일본을 지원하며, 기업 관리자 웹, 플랫폼 운영자 웹, 직원용 앱, 백엔드 개발과 배포를 담당했습니다.\n\nTEMPO 근태관리 SaaS 구축 및 출시 (2026.06.01 ~ 현재)\n\n주요 기술: Next.js App Router, TypeScript, Tailwind CSS, TanStack Query, Zod, React Native, Expo, NestJS, Prisma, PostgreSQL, Vitest, Playwright, Docker, AWS EC2\n\n- Next.js App Router 기반 관리자 콘솔 구축, 출퇴근, 휴가, 결재 등 HR 기능 개발 및 한국어, 일본어 UI와 국가별 정책 적용\n- pnpm 모노레포 구성과 공통 타입, 근태 계산 로직의 패키지 분리, 근무제, 부분휴가, 휴게, 지각 유예가 겹치는 정책을 처리하는 공통 계산 및 재계산 경로 구축\n- BFF와 httpOnly 쿠키 기반 인증 적용, TanStack Query와 Zod를 활용한 데이터 조회, 응답 검증, 오류 처리 공통화 및 데이터 변경 후 쿼리 무효화를 통한 화면 갱신\n- 조직별 데이터 격리와 커스텀 역할, 권한 구현, 메뉴 노출, 페이지 접근, API 요청 검증에 동일한 권한 기준 적용\n- React Native, Expo 기반 GPS 출퇴근, 휴가 신청, 결재 앱 개발 및 Google Play, App Store 심사 승인과 출시 완료\n- 구독, 결제, 요금제별 기능 제어 구현 및 무료체험, 인원 변경, 일할 청구, 결제 실패 재시도에 따른 처리 흐름 구성\n- Claude Code와 Codex용 프로젝트 문맥, 작업 지침 직접 구성 및 기존 리뷰 에이전트, 스킬을 도입한 개발 하네스 운영. 생성 코드 직접 검토와 린트, 타입 검사, Vitest 단위 테스트, Playwright E2E를 통한 변경 결과 검증\n- GitHub Actions와 Docker 기반 CI/CD 환경 구축 및 빌드, 배포 자동화\n- 2026.09.12 웹 서비스 공개, 출시 이후 급여, 월말정산, 증명서 발급 기능 추가 개발 및 Beta 제공"
+  },
+  {
+    "placeholder": "이직/퇴사 사유 (100자 이내)",
+    "value": ""
+  },
+  {
+    "placeholder": "연봉",
+    "value": ""
+  }
+]

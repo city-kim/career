@@ -1,0 +1,8 @@
+table .table-sample-data td {
+  background-color: #ccc;
+}
+
+table .sample-SHIPPED td {
+  text-decoration: line-through;
+  background-color: var(--bs-gray-200);
+}

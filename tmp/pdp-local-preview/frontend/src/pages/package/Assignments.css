@@ -1,0 +1,60 @@
+:root {
+  --assignments-gray: #f5f5f5;
+  --assignments-user-gray: #bcbcbc;
+}
+.assignments-table thead {
+  position: sticky;
+  top: var(--header-height);
+}
+
+.assignments-table thead tr th {
+  font-size: 1rem;
+}
+
+.assignments-table thead tr th {
+  background: var(--pdp-tab-1);
+  color: #fff;
+  font-weight: 400;
+}
+
+.assignments-table thead tr th:nth-child(2),
+.assignments-table thead tr th:nth-child(3) {
+  background: var(--pdp-tab-2);
+}
+
+.assignments-table thead tr th.note {
+  width: 200px;
+}
+
+.assignments-table tbody tr td:first-child {
+  max-width: 250px;
+}
+
+.assignments-table tbody tr td {
+  vertical-align: middle;
+}
+
+.assignments-table tbody tr.assignments-end td {
+  background: var(--assignments-gray);
+}
+
+.assignments-table-user-project td {
+  background: var(--assignments-user-gray) !important;
+  font-weight: 600;
+}
+
+.assignments-table-user-task td:first-child {
+  padding-left: 2rem;
+}
+
+.assignments-container .nav-tabs .nav-link.active {
+  color: var(--bs-nav-tabs-link-active-bg);
+  background-color: var(--pdp-tab-1);
+  border-color: var(--bs-nav-tabs-link-active-color);
+}
+
+.assignments-container .nav-tabs .nav-link:not(.active) {
+  color: var(--pdp-tab-1);
+  background-color: var(--pdp-bg-odd);
+  border: 1px solid var(--pdp-divider);
+}

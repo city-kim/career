@@ -1,0 +1,141 @@
+:root {
+  --bg-gray: #f0f0f0;
+  --text-done: #888;
+  --bg-hold: #fef3d0;
+  --schedule-border: #dee2e6;
+  --task-cell-height: 2rem;
+  --vacation-bg: rgb(246, 235, 225);
+  --calendar-today: rgb(234, 244, 253);
+  --calendar-ANNUAL: #789ee5;
+  --calendar-EMERGENCY: #d08270;
+  --calendar-FRESH_DAY: #ccdaf5;
+  --calendar-HALF_DAY: #ccdaf5;
+  --calendar-HOME_SHOPPING: #b2a8d2;
+  --calendar-ORDERING_EQUIPMENT: #f8e5d0;
+  --calendar-RETOUCH: #f8e5d0;
+  --calendar-SNS: #d8d2e7;
+  --calendar-font-size: 10px;
+}
+
+.photo-calendar-body {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-width: 1px 0 0 1px;
+  border-style: solid;
+  border-color: var(--schedule-border);
+  background: #fff;
+}
+
+.photo-calendar-body article {
+  display: flex;
+  flex-direction: column;
+  min-height: 50px;
+  cursor: pointer;
+}
+
+.photo-calendar-body article:not(.photo-calendar-date-prev) {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--schedule-border);
+}
+
+.photo-calendar-body article h3 {
+  margin: 0;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 300;
+  border-bottom: 1px solid var(--schedule-border);
+  background: #fff;
+}
+
+.photo-calendar-date-before:not(.photo-calendar-date-prev) {
+  background: #999;
+}
+
+.photo-calendar-date-today,
+.photo-calendar-body .photo-calendar-date-today h3 {
+  background: var(--calendar-today);
+}
+
+.photo-calendar-type {
+  font-size: 0.75rem;
+  font-weight: 300;
+}
+
+div [class|='photo-calendar-type'] {
+  display: flex;
+  flex-flow: column;
+  flex: auto;
+  padding: 0.25rem;
+  cursor: pointer;
+  white-space: pre-line;
+  position: relative;
+}
+
+div [class|='photo-calendar-type']:hover .photo-calendar-controller {
+  display: grid;
+}
+
+div [class|='photo-calendar-type'] .photo-calendar-controller {
+  display: none;
+  padding: 0.2rem;
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #888;
+  z-index: 10;
+}
+div [class|='photo-calendar-type'] .photo-calendar-controller svg {
+  fill: #fff;
+}
+
+div [class|='photo-calendar-type'] h2,
+div [class|='photo-calendar-type'] p {
+  margin: 0;
+  font-size: var(--calendar-font-size);
+}
+
+div [class|='photo-calendar-type'] ~ div {
+  border-top: 1px solid #333;
+}
+
+.photo-calendar-body
+  article:not(.photo-calendar-date-before)
+  .photo-calendar-type-ANNUAL {
+  background: var(--calendar-ANNUAL);
+}
+.photo-calendar-body
+  article:not(.photo-calendar-date-before)
+  .photo-calendar-type-EMERGENCY {
+  background: var(--calendar-EMERGENCY);
+}
+.photo-calendar-body
+  article:not(.photo-calendar-date-before)
+  .photo-calendar-type-FRESH_DAY {
+  background: var(--calendar-FRESH_DAY);
+}
+.photo-calendar-body
+  article:not(.photo-calendar-date-before)
+  .photo-calendar-type-HALF_DAY {
+  background: var(--calendar-HALF_DAY);
+}
+.photo-calendar-body
+  article:not(.photo-calendar-date-before)
+  .photo-calendar-type-HOME_SHOPPING {
+  background: var(--calendar-HOME_SHOPPING);
+}
+.photo-calendar-body
+  article:not(.photo-calendar-date-before)
+  .photo-calendar-type-ORDERING_EQUIPMENT {
+  background: var(--calendar-ORDERING_EQUIPMENT);
+}
+.photo-calendar-body
+  article:not(.photo-calendar-date-before)
+  .photo-calendar-type-RETOUCH {
+  background: var(--calendar-RETOUCH);
+}
+.photo-calendar-body
+  article:not(.photo-calendar-date-before)
+  .photo-calendar-type-SNS {
+  background: var(--calendar-SNS);
+}

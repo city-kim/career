@@ -1,0 +1,307 @@
+:root {
+  --bg-gray: #f0f0f0;
+  --text-done: #d3d3d3;
+  --bg-proceeding-odd: #bdd6ac;
+  --bg-proceeding-even: #dce9d5;
+  --bg-hold: rgb(255, 239, 200);
+  --bg-today: #edcdcd;
+  --schedule-border: #dee2e6;
+  --task-cell-width: 4.167rem;
+  --task-cell-height: 2rem;
+  --person-color: rgb(47, 157, 74);
+  --schedule-font-size: 10px;
+  --vacation-all-day: #f9ad75;
+  --vacation-some-time: #f8e5d0;
+}
+
+.schedule-list {
+  display: grid;
+  padding-bottom: 80vh;
+  max-height: calc(100vh - var(--gnb-header-height) - 5rem);
+  border-width: 0 1px 1px 1px;
+  border-style: solid;
+  border-color: var(--bs-secondary);
+  position: relative;
+  overflow: auto;
+}
+
+.schedule-list h2,
+.schedule-list p {
+  font-size: var(--schedule-font-size);
+  font-weight: 500;
+}
+
+.schedule-list section {
+  display: flex;
+  align-items: center;
+}
+
+.schedule-list:not(:last-child) {
+  border-bottom: 1px solid var(--schedule-border);
+}
+
+.schedule-list h2 {
+  display: flex;
+  height: var(--task-cell-height);
+  padding: 0 0.25rem;
+  margin: 0;
+  line-height: var(--task-cell-height);
+  position: sticky;
+  z-index: 10;
+  left: 0;
+}
+
+.schedule-list h2 span {
+  width: 85%;
+  border-right: 1px solid var(--pdp-divider);
+}
+
+.schedule-list h2 strong {
+  width: 15%;
+}
+
+.schedule-list article {
+  display: flex;
+  flex: 1;
+}
+
+.schedule-list article p {
+  width: var(--task-cell-width);
+  height: var(--task-cell-height);
+  margin: 0;
+  padding: 0 0.25rem;
+  line-height: var(--task-cell-height);
+  white-space: nowrap;
+}
+
+.schedule-list-header {
+  background: var(--pdp-tab-1);
+  color: var(--bs-light);
+  border-bottom: 1px solid var(--pdp-divider);
+  position: sticky;
+  top: 0;
+  left: 0;
+  text-align: center;
+  z-index: 10;
+}
+
+.schedule-list-header h2 {
+  background: var(--pdp-tab-1);
+  color: var(--bs-light);
+  border-right: 1px solid var(--pdp-divider);
+}
+
+.schedule-list-header article p {
+  border-right: 1px solid var(--pdp-divider);
+}
+
+.schedule-list-user {
+  border-bottom: 1px double var(--bs-secondary);
+}
+
+.schedule-list-user > div > div:nth-child(odd) section h2 {
+  background: var(--pdp-bg-odd);
+}
+
+.schedule-list-user > div > div:nth-child(even) section h2 {
+  background: #fff;
+}
+
+.schedule-list-project-infomation article p {
+  cursor: pointer;
+  text-align: center;
+}
+
+.schedule-list-user-infomation article {
+  background: var(--pdp-tab-1);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.schedule-list-user-infomation article p,
+.schedule-list-project h2,
+.schedule-list-project div section article p {
+  cursor: pointer;
+}
+
+.schedule-list-header article p.today {
+  background: #ff0000;
+  position: relative;
+}
+.today-line {
+  width: var(--task-cell-width);
+  position: absolute;
+  top: 24px;
+  left: 0;
+  background: color-mix(in srgb, transparent, var(--bg-today) 100%);
+  pointer-events: none;
+}
+
+.schedule-list-user-infomation h2 {
+  background: var(--person-color);
+  border-right: 1px solid var(--person-color);
+  color: #fff;
+}
+
+.schedule-list-project section article {
+  cursor: pointer;
+}
+
+.schedule-list-project:nth-child(even) section article {
+  background: repeating-linear-gradient(
+      to right,
+      var(--bg-proceeding-even) 0%,
+      var(--bg-proceeding-even) 99%,
+      var(--pdp-divider) 99%,
+      var(--pdp-divider) 100%
+    )
+    0% / var(--task-cell-width);
+}
+
+.schedule-list-project:nth-child(odd) section article {
+  background: repeating-linear-gradient(
+      to right,
+      var(--bg-proceeding-odd) 0%,
+      var(--bg-proceeding-odd) 99%,
+      var(--pdp-divider) 99%,
+      var(--pdp-divider) 100%
+    )
+    0% / var(--task-cell-width);
+}
+
+.schedule-list-project section article p.schedule-list-vacation {
+  background: var(--vacation-bg) !important;
+}
+
+.schedule-list-body section article .schedule-list-vacation {
+  text-align: center;
+  width: var(--task-cell-width);
+  position: absolute;
+  top: 0;
+  z-index: 2;
+}
+
+.schedule-list-vacation span {
+  content: '';
+  position: absolute;
+  width: 100%;
+  z-index: 1;
+  top: 24px;
+  left: 0;
+  pointer-events: none;
+}
+
+.schedule-list-after-today {
+  height: 24px;
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+}
+
+.schedule-list-project:nth-child(even)
+  section
+  article
+  .schedule-list-after-today {
+  background: repeating-linear-gradient(
+      to right,
+      #fff 0%,
+      #fff 99%,
+      var(--pdp-divider) 99%,
+      var(--pdp-divider) 100%
+    )
+    0% / var(--task-cell-width);
+}
+
+.schedule-list-project:nth-child(odd)
+  section
+  article
+  .schedule-list-after-today {
+  background: repeating-linear-gradient(
+      to right,
+      var(--pdp-bg-odd) 0%,
+      var(--pdp-bg-odd) 99%,
+      var(--pdp-divider) 99%,
+      var(--pdp-divider) 100%
+    )
+    0% / var(--task-cell-width);
+}
+
+.schedule-list-user
+  > div
+  > div:nth-child(odd)
+  .schedule-list-project-status
+  p:not([class*='schedule-list-vacation']) {
+  background: var(--bg-proceeding-odd);
+}
+
+.schedule-list-user
+  > div
+  > div:nth-child(odd)
+  .schedule-list-project-status
+  p.schedule-list-work-after-today:not([class*='schedule-list-vacation']) {
+  background: var(--pdp-bg-odd);
+}
+
+.schedule-list-user
+  > div
+  > div:nth-child(even)
+  .schedule-list-project-status
+  p:not([class*='schedule-list-vacation']) {
+  background: var(--bg-proceeding-even);
+}
+
+.schedule-list-user
+  > div
+  > div:nth-child(even)
+  .schedule-list-project-status
+  p.schedule-list-work-after-today:not([class*='schedule-list-vacation']) {
+  background: #fff;
+}
+
+.schedule-list-user > div > div .schedule-list-project-status p.today {
+  background: color-mix(in srgb, transparent, var(--bg-today) 30%) !important;
+}
+
+.schedule-list-project-status-HOLD {
+  border-top: 1px solid var(--pdp-divider);
+}
+
+.schedule-list-project-status-HOLD * {
+  background: var(--bg-hold) !important;
+}
+
+.schedule-list-project-status-HOLD section article {
+  background: repeating-linear-gradient(
+      to right,
+      var(--bg-hold) 0%,
+      var(--bg-hold) 99%,
+      var(--pdp-divider) 99%,
+      var(--pdp-divider) 100%
+    )
+    0% / var(--task-cell-width) !important;
+}
+
+/* task에 대한 bg style 모음 */
+.schedule-list-vacation-AFTERNOON_FRESH,
+.schedule-list-vacation-AFTERNOON_HALF,
+.schedule-list-vacation-MORNING_FRESH,
+.schedule-list-vacation-MORNING_HALF {
+  background: var(--vacation-some-time);
+}
+
+.schedule-list-vacation-ANNUAL,
+.schedule-list-vacation-SICK {
+  background: var(--vacation-all-day);
+}
+
+@media (max-width: 575px) {
+  .schedule-list h2 {
+    width: 10.833rem;
+  }
+}
+@media (min-width: 576px) {
+  /* aside width */
+  .schedule-list h2 {
+    min-width: 33.333rem;
+  }
+}

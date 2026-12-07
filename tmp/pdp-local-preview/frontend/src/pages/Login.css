@@ -1,0 +1,206 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+:where(
+    :not(html, iframe, canvas, img, svg, video, audio):not(svg *, symbol *)
+  ) {
+  all: unset;
+  display: revert;
+}
+*,
+::after,
+::before {
+  box-sizing: border-box;
+}
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+a,
+button {
+  cursor: revert;
+}
+menu,
+ol,
+summary,
+ul {
+  list-style: none;
+}
+img {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+}
+table {
+  border-collapse: collapse;
+}
+input,
+textarea {
+  -webkit-user-select: auto;
+}
+textarea {
+  white-space: revert;
+}
+meter {
+  -webkit-appearance: revert;
+  appearance: revert;
+}
+:where(pre) {
+  all: revert;
+  box-sizing: border-box;
+}
+::placeholder {
+  color: unset;
+}
+:where([hidden]) {
+  display: none;
+}
+:where([contenteditable]:not([contenteditable='false'])) {
+  -moz-user-modify: read-write;
+  -webkit-user-modify: read-write;
+  overflow-wrap: break-word;
+  -webkit-line-break: after-white-space;
+  -webkit-user-select: auto;
+}
+:where([draggable='true']) {
+  -webkit-user-drag: element;
+}
+:where(dialog:modal) {
+  all: revert;
+  box-sizing: border-box;
+}
+::-webkit-details-marker {
+  display: none;
+}
+:root {
+  --color-login-green: #10c942;
+  --color-login-orange: #e64a19;
+  --color-login-gray: #e0e0e0;
+  --auth-login-btn-color: #fff;
+  --login-input-bg: #fafafa;
+}
+.login-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  background: url('https://d3e1h17vj888no.cloudfront.net/jobs/login_bg.svg');
+  background-size: cover;
+  font-family: 'Pretendard', sans-serif;
+}
+.login-box {
+  width: 444px;
+  padding: 40px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: #fff;
+}
+.login-box > img {
+  display: block;
+  margin: 0 auto;
+}
+.login-box h1 {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  background: -webkit-linear-gradient(5turn, #0fbf3f, #8adcff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.login-box-means a {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  border-width: 1px;
+  border-radius: 6px;
+  border-style: solid;
+  color: #fff;
+  background: var(--color-login-green);
+  border-color: var(--color-login-green);
+  transition: all 0.1s;
+  cursor: pointer;
+}
+.login-box-means a:hover,
+.login-box-means a:active:focus {
+  background: color-mix(in srgb, var(--color-login-green), #000000 20%);
+  border-color: color-mix(in srgb, var(--color-login-green), #000000 20%);
+}
+.login-notification {
+  margin-top: 40px;
+  position: relative;
+}
+.login-notification-trigger {
+  display: flex;
+  justify-content: end;
+}
+.login-notification-trigger figure {
+  display: flex;
+  gap: 4px;
+  font-size: 14px;
+  align-items: center;
+  cursor: pointer;
+}
+.login-notification-trigger figure figcaption {
+  color: #757575;
+}
+.login-notification article {
+  display: none;
+  position: absolute;
+  width: 275px;
+  padding: 10px;
+  left: 160px;
+  bottom: 25px;
+  font-size: 12px;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 8px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.login-notification.open article {
+  display: block;
+}
+.login-notification article figure {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.login-notification article h2 {
+  padding: 6px 0 10px;
+  letter-spacing: -1px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.login-notification article ul {
+  list-style: disc;
+  padding: 6px 10px 6px 20px;
+  background: #f5f5f5;
+  letter-spacing: -0.4px;
+}
+.login-notification article ul li {
+  color: #757575;
+}
+.login-notification article::before,
+.login-notification article::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.login-notification article::before {
+  left: 33%;
+  bottom: -10px;
+  border: 5px solid;
+  border-color: #333 #333 transparent transparent;
+}
+.login-notification article::after {
+  left: calc(33% - 1px);
+  bottom: -8px;
+  border: 5px solid;
+  border-color: #fff #fff transparent transparent;
+}

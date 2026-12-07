@@ -1,0 +1,201 @@
+diff --git a/src/main/frontend/package.json b/src/main/frontend/package.json
+--- a/src/main/frontend/package.json
++++ b/src/main/frontend/package.json
+@@ -5,6 +5,7 @@
+   "type": "module",
+   "scripts": {
+     "dev": "vite",
++    "dev:demo": "vite --mode demo --host localhost",
+     "build": "tsc && vite build --mode development",
+     "prod": "tsc && vite build --mode production",
+     "preview": "vite preview",
+diff --git a/src/main/frontend/src/config/demo.ts b/src/main/frontend/src/config/demo.ts
+new file mode 100644
+--- /dev/null
++++ b/src/main/frontend/src/config/demo.ts
+@@ -0,0 +1,97 @@
++import { AxiosError } from 'axios'
++import type { AxiosAdapter } from 'axios'
++import { DateTime } from 'luxon'
++import type { PackageTaskData, UserData } from '@/types/Datas'
++
++export const isDemoMode =
++  import.meta.env.DEV &&
++  import.meta.env.MODE === 'demo' &&
++  ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
++
++const demoUser: UserData = {
++  id: '1',
++  name: '샘플 디자이너',
++  email: 'designer@example.test',
++  positionType: 'MEMBER',
++  roleType: 'USER',
++  teamType: 'PACKAGE',
++}
++
++const emptyPage = { content: [], totalPages: 0, totalElements: 0 }
++
++function packageSchedule(startDate: string | null): PackageTaskData[] {
++  const month = startDate
++    ? DateTime.fromISO(startDate).plus({ days: 15 })
++    : DateTime.local().startOf('month')
++  const start = month.plus({ days: 6 })
++
++  return [
++    {
++      id: 1,
++      adminName: demoUser.name,
++      adminVacationList: [],
++      adminProjectList: [
++        {
++          id: 1,
++          name: '신제품 패키지 디자인',
++          taskName: '패키지 시안 작업',
++          divisionType: '',
++          channelType: '',
++          department: '디자인팀',
++          targetDay: start.plus({ days: 4 }).toFormat('yyyy-MM-dd'),
++          memo: '',
++          number: 1,
++          packageStatusType: 'ING',
++          projectPackageAdminTaskId: 1,
++          adminProjectPakageWokrList: [
++            {
++              projectPackageWorkId: 1,
++              startDate: start.toFormat('yyyy-MM-dd'),
++              endDate: start.plus({ days: 3 }).toFormat('yyyy-MM-dd'),
++              workType: 'WORK',
++              content: '패키지 시안 작업',
++            },
++          ],
++        },
++      ],
++    },
++  ]
++}
++
++const demoGetResponses = new Map<string, unknown>([
++  ['/v1/admin/admin', demoUser],
++  ['/v1/admin/PACKAGE', [demoUser]],
++  ['/v1/admin/PHOTO', []],
++  ['/v1/category/PACKAGE', []],
++  ['/v1/category/PHOTO', []],
++  ['/v1/common/enum', { workType: { list: { WORK: '디자인' } } }],
++  ['/v1/common/holiday', { holidays: [] }],
++  ['/v1/project', emptyPage],
++  ['/v1/project-package-admin-task', emptyPage],
++  ['/v1/project-package-admin-task/end', emptyPage],
++])
++
++export const demoAdapter: AxiosAdapter = async (config) => {
++  const url = new URL(config.url ?? '/', 'http://localhost')
++
++  if (config.method !== 'get') {
++    throw new AxiosError('로컬 데모에서는 조회만 가능합니다.')
++  }
++
++  const response =
++    url.pathname === '/v1/project-package-admin-work'
++      ? packageSchedule(url.searchParams.get('startDate'))
++      : demoGetResponses.get(url.pathname)
++
++  if (response === undefined) {
++    throw new AxiosError(`로컬 데모 응답이 없습니다. ${url.pathname}`)
++  }
++
++  return {
++    config,
++    data: { response: structuredClone(response) },
++    headers: {},
++    status: 200,
++    statusText: 'OK',
++  }
++}
+diff --git a/src/main/frontend/src/layouts/Header.tsx b/src/main/frontend/src/layouts/Header.tsx
+--- a/src/main/frontend/src/layouts/Header.tsx
++++ b/src/main/frontend/src/layouts/Header.tsx
+@@ -4,6 +4,7 @@
+ import { useNavigate } from 'react-router-dom'
+ 
+ import axios from '@/store/axios'
++import { isDemoMode } from '@/config/demo'
+ 
+ import './Header.css'
+ 
+@@ -21,9 +22,13 @@
+         <Button variant="light" onClick={toggleAside}>
+           <List />
+         </Button>
+-        <Button variant="secondary" type="button" onClick={() => logout()}>
+-          로그아웃
+-        </Button>
++        {isDemoMode ? (
++          <span className="badge text-bg-secondary">로컬 데모</span>
++        ) : (
++          <Button variant="secondary" type="button" onClick={() => logout()}>
++            로그아웃
++          </Button>
++        )}
+       </div>
+     </header>
+   )
+diff --git a/src/main/frontend/src/router.tsx b/src/main/frontend/src/router.tsx
+--- a/src/main/frontend/src/router.tsx
++++ b/src/main/frontend/src/router.tsx
+@@ -1,5 +1,6 @@
+ import { createBrowserRouter, Navigate, redirect } from 'react-router-dom'
+ import getCookie from '@/util/cookie'
++import { isDemoMode } from '@/config/demo'
+ 
+ import Container from '@/layouts/Container'
+ 
+@@ -95,6 +96,8 @@
+ ])
+ 
+ function shouldPrivateRoute() {
++  if (isDemoMode) return null
++
+   // 로그인 된 사용자만 접급가능
+   const accessToken = getCookie('accessToken')
+   if (!accessToken) return redirect('/ssologin')
+@@ -102,6 +105,8 @@
+ }
+ 
+ function shouldPublicRoute() {
++  if (isDemoMode) return redirect('/')
++
+   // 로그인 되어있는 사용자는 접근 불가능
+   const accessToken = getCookie('accessToken')
+   if (accessToken) return redirect('/')
+diff --git a/src/main/frontend/src/store/axios.ts b/src/main/frontend/src/store/axios.ts
+--- a/src/main/frontend/src/store/axios.ts
++++ b/src/main/frontend/src/store/axios.ts
+@@ -1,11 +1,13 @@
+ import axios from 'axios'
++import { demoAdapter, isDemoMode } from '@/config/demo'
+ 
+ const $axios = axios.create({
+   baseURL: import.meta.env.VITE_AXIOS_BASE_URL,
+   headers: {
+     'Content-Type': 'application/json',
+   },
+-  withCredentials: true,
++  withCredentials: !isDemoMode,
++  ...(isDemoMode ? { adapter: demoAdapter } : {}),
+ })
+ 
+ $axios.interceptors.response.use(
+@@ -15,11 +17,11 @@
+   },
+   (error) => {
+     console.log(error, error.response, error.status, error.response?.message)
+-    if (error.response.status === 403) {
++    if (error.response?.status === 403) {
+       const event = new Event('unauthorized')
+       window.dispatchEvent(event)
+     } else {
+-      if (error.response.status === 401) {
++      if (error.response?.status === 401) {
+         const event = new Event('missing_token')
+         window.dispatchEvent(event)
+       }
